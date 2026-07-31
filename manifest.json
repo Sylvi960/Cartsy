@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "name": "Cartsy - Universal Shopping Cart",
+  "version": "0.1.0",
+  "description": "Save products from any shopping site into one central place. Amazon, Target, Sephora, Ulta, Altar'd State, and Garage get a hand-tuned capture; every other site falls back to a generic product-page reader. View everything in one dashboard.",
+
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_title": "Open my Cartsy cart",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["*://*.amazon.com/*"],
+      "js": ["content-scripts/shared.js", "content-scripts/amazon.js"],
+      "css": ["content-scripts/cartsy.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.ulta.com/*"],
+      "js": ["content-scripts/shared.js", "content-scripts/ulta.js"],
+      "css": ["content-scripts/cartsy.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.altardstate.com/*"],
+      "js": ["content-scripts/shared.js", "content-scripts/altardstate.js"],
+      "css": ["content-scripts/cartsy.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.garageclothing.com/*"],
+      "js": ["content-scripts/shared.js", "content-scripts/garage.js"],
+      "css": ["content-scripts/cartsy.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "exclude_matches": [
+        "*://*.amazon.com/*",
+        "*://*.target.com/*",
+        "*://*.sephora.com/*",
+        "*://*.ulta.com/*",
+        "*://*.altardstate.com/*",
+        "*://*.garageclothing.com/*"
+      ],
+      "js": ["content-scripts/shared.js", "content-scripts/generic.js"],
+      "css": ["content-scripts/cartsy.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

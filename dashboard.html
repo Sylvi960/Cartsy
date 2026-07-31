@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Cartsy Cart</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <header class="cartsy-header">
+      <h1>My Cartsy Cart</h1>
+      <p id="item-count" class="item-count"></p>
+    </header>
+
+    <section class="folders-bar">
+      <div id="folders-list" class="folders-list"></div>
+      <button id="add-folder-button" class="add-folder-button" type="button">+ New Folder</button>
+    </section>
+
+    <main id="items-grid" class="items-grid"></main>
+
+    <p id="empty-state" class="empty-state" hidden>
+      Nothing saved yet. Browse a supported store (Amazon, Target, Sephora, Ulta, Altar'd State, or Garage) and click
+      "Add to Cartsy" on a product page.
+    </p>
+
+    <script src="content-scripts/shared.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
